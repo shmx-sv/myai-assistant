@@ -1,0 +1,350 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.75rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.12 0 0;
+    --card: 0.97 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 0.97 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.65 0.12 264;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.75 0.15 280;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.92 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.7 0.18 300;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.65 0.12 264;
+
+    --chart-1: 0.65 0.22 280;
+    --chart-2: 0.6 0.18 264;
+    --chart-3: 0.55 0.15 300;
+    --chart-4: 0.7 0.2 40;
+    --chart-5: 0.75 0.15 70;
+
+    --sidebar: 0.97 0 0;
+    --sidebar-foreground: 0.12 0 0;
+    --sidebar-primary: 0.65 0.12 264;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.92 0 0;
+    --sidebar-accent-foreground: 0.2 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.65 0.12 264;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.65 0.12 264),
+      oklch(0.7 0.18 300)
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      oklch(0.7 0.18 300),
+      oklch(0.6 0.15 280)
+    );
+    --glow-sm: 0 0 8px oklch(0.65 0.12 264 / 0.15);
+    --glow-md: 0 0 16px oklch(0.65 0.12 264 / 0.25);
+    --glow-lg: 0 0 24px oklch(0.65 0.12 264 / 0.35);
+  }
+
+  .dark {
+    --background: 0.09 0 0;
+    --foreground: 0.96 0 0;
+    --card: 0.13 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.16 0 0;
+    --popover-foreground: 0.96 0 0;
+
+    --primary: 0.65 0.12 264;
+    --primary-foreground: 0.09 0 0;
+
+    --secondary: 0.75 0.15 280;
+    --secondary-foreground: 0.09 0 0;
+    --muted: 0.18 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.7 0.18 300;
+    --accent-foreground: 0.09 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.09 0 0;
+
+    --border: 0.22 0 0;
+    --input: 0.22 0 0;
+    --ring: 0.65 0.12 264;
+
+    --chart-1: 0.65 0.22 264;
+    --chart-2: 0.6 0.18 280;
+    --chart-3: 0.55 0.15 300;
+    --chart-4: 0.7 0.2 40;
+    --chart-5: 0.75 0.15 70;
+
+    --sidebar: 0.13 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.65 0.12 264;
+    --sidebar-primary-foreground: 0.09 0 0;
+    --sidebar-accent: 0.18 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.22 0 0;
+    --sidebar-ring: 0.65 0.12 264;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.65 0.12 264),
+      oklch(0.7 0.18 300)
+    );
+    --gradient-accent: linear-gradient(
+      135deg,
+      oklch(0.7 0.18 300),
+      oklch(0.6 0.15 280)
+    );
+    --glow-sm: 0 0 12px oklch(0.65 0.15 264 / 0.2);
+    --glow-md: 0 0 24px oklch(0.65 0.15 264 / 0.35);
+    --glow-lg: 0 0 40px oklch(0.65 0.15 264 / 0.5);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 6px oklch(0 0 0 / 0.15);
+  }
+
+  .glow-sm {
+    box-shadow: var(--glow-sm);
+  }
+
+  .glow-md {
+    box-shadow: var(--glow-md);
+  }
+
+  .glow-lg {
+    box-shadow: var(--glow-lg);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .card-elevated {
+    @apply border backdrop-blur-md;
+    background-color: oklch(var(--card) / 0.5);
+    border-color: oklch(var(--border) / 0.3);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 8px oklch(0.65 0.15 264 / 0.3);
+  }
+
+  /* Enhanced input styling for email waitlist */
+  .input-glow {
+    @apply border backdrop-blur-sm;
+    background-color: oklch(var(--card) / 0.3);
+    border-color: oklch(var(--border) / 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .input-glow:focus {
+    background-color: oklch(var(--card) / 0.5);
+    border-color: oklch(var(--primary) / 0.5);
+    box-shadow: var(--glow-sm);
+  }
+
+  /* Message bubble animations */
+  .message-bubble {
+    @apply rounded-lg p-3;
+  }
+
+  .message-bubble.ai {
+    @apply text-foreground border;
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.12 264 / 0.08),
+      oklch(0.7 0.18 300 / 0.06)
+    );
+    border-color: oklch(var(--primary) / 0.2);
+  }
+
+  .message-bubble.user {
+    @apply text-foreground border;
+    background-color: oklch(var(--muted) / 0.5);
+    border-color: oklch(var(--border) / 0.3);
+  }
+
+  /* Staggered animation utility */
+  .animate-stagger-1 {
+    animation: fade-in-up 0.6s ease-out 0.1s backwards;
+  }
+
+  .animate-stagger-2 {
+    animation: fade-in-up 0.6s ease-out 0.2s backwards;
+  }
+
+  .animate-stagger-3 {
+    animation: fade-in-up 0.6s ease-out 0.3s backwards;
+  }
+
+  .animate-stagger-4 {
+    animation: fade-in-up 0.6s ease-out 0.4s backwards;
+  }
+
+  /* Enhanced button styling */
+  .btn-primary {
+    @apply text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-smooth;
+    background: var(--gradient-primary);
+  }
+
+  .btn-primary:hover {
+    @apply shadow-lg;
+    box-shadow: var(--glow-md);
+  }
+
+  .btn-secondary {
+    @apply border border-primary/30 text-primary px-6 py-3 rounded-lg font-semibold transition-smooth;
+  }
+
+  .btn-secondary:hover {
+    @apply border-primary/50;
+    box-shadow: var(--glow-sm);
+  }
+
+  /* Enhanced feature card hover */
+  .feature-card {
+    @apply transition-smooth cursor-pointer;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glow-md);
+  }
+
+  /* Animated stats counter */
+  .stats-counter {
+    @apply text-4xl md:text-5xl lg:text-6xl font-bold;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stats-value {
+    animation: count-up 2s ease-out forwards;
+  }
+
+  /* Modal & overlay */
+  .modal-overlay {
+    animation: fade-in 0.3s ease-out;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    animation: scale-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Onboarding quiz styling */
+  .quiz-container {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .quiz-step {
+    animation: fade-in 0.4s ease-out;
+  }
+
+  .quiz-step-exit {
+    animation: fade-out 0.3s ease-in forwards;
+  }
+
+  .quiz-option {
+    @apply rounded-lg p-4 border cursor-pointer transition-smooth;
+    background-color: oklch(var(--card) / 0.4);
+    border-color: oklch(var(--border) / 0.3);
+  }
+
+  .quiz-option:hover {
+    background-color: oklch(var(--card) / 0.6);
+    border-color: oklch(var(--primary) / 0.4);
+    box-shadow: var(--glow-sm);
+  }
+
+  .quiz-option.selected {
+    background: var(--gradient-primary);
+    border-color: oklch(var(--primary) / 0.8);
+    color: oklch(var(--primary-foreground));
+    box-shadow: var(--glow-md);
+  }
+
+  /* Quiz result card */
+  .quiz-result {
+    animation: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  /* Status badge styling */
+  .badge-status {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-active {
+    background: oklch(0.25 0.06 142 / 0.3);
+    color: oklch(0.78 0.15 142);
+    border: 1px solid oklch(0.35 0.1 142 / 0.5);
+  }
+
+  .badge-accent {
+    @apply bg-accent/20 text-accent border border-accent/40;
+  }
+
+  /* Scroll reveal utility */
+  .scroll-reveal {
+    opacity: 0;
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+}

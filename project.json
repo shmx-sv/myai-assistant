@@ -1,0 +1,27 @@
+{
+  "overview": "MyAI is a premium, futuristic landing page for a Personal Decision Intelligence Assistant — a hyper-personalized AI that helps users make better daily decisions about lifestyle, study, mood, career, and more. The site features an interactive onboarding quiz, animated stats counter, AI chat demo, waitlist signup, and a polished Silicon Valley startup aesthetic.",
+  "features": [
+    "Interactive 5-step onboarding quiz with personalized AI preview result",
+    "Animated live stats counter in hero section",
+    "AI chat demo with typed responses and conversation prompts",
+    "Waitlist signup modal connected to Navbar CTA",
+    "Feature cards for lifestyle, mood, career, budget, and scheduling",
+    "Glassmorphism dark theme with blue/purple gradients",
+    "Scroll-triggered animations and hover glow effects",
+    "Privacy-first design section",
+    "Future vision aspirational section"
+  ],
+  "category": "landing-page",
+  "tags": [
+    "ai",
+    "landing-page",
+    "personal-assistant",
+    "startup",
+    "dark-theme",
+    "glassmorphism",
+    "interactive",
+    "onboarding",
+    "hackathon"
+  ],
+  "last_updated": "2026-04-13T05:25:04.605Z"
+}

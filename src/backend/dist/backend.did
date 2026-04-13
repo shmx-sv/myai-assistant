@@ -1,0 +1,7 @@
+service : {
+  getWaitlistCount: () -> (nat) query;
+  submitEmail: (email: text) -> (variant {
+                                   err: text;
+                                   ok: text;
+                                 });
+}
